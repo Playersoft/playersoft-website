@@ -1,0 +1,69 @@
+{
+  "slug": "spotlight",
+  "url": "/spotlight/",
+  "navKey": "spotlight",
+  "title": "Spotlight | Playersoft Technologies",
+  "description": "Featured webinars, announcements, and highlights from Playersoft — see what's new across casino loyalty and player development.",
+  "sections": [
+    {
+      "type": "hero",
+      "skyline": true,
+      "deco": [
+        "a"
+      ],
+      "variant": "page",
+      "eyebrow": "Spotlight",
+      "heading": "Featured & Worth a Look",
+      "lede": "Webinars, announcements, and highlights from Playersoft and our partners — gathered in one place."
+    },
+    {
+      "type": "featuredGrid",
+      "items": [
+        {
+          "tag": "Webinar",
+          "date": "December 2, 2026",
+          "title": "Guest Loyalty Journey: Frictionless or Frustrating?",
+          "body": "NN Strategies and Playersoft unpack where the guest loyalty journey breaks down — and how to make it frictionless. Featuring Gaye Gullo (Gaye Gullo Consulting) and Hunter Hunstock (Playersoft).",
+          "image": {
+            "src": "/assets/img/spotlight-loyalty-journey-webinar.jpg",
+            "alt": "Guest Loyalty Journey: Frictionless or Frustrating? webinar with Gaye Gullo and Hunter Hunstock."
+          },
+          "cue": "Watch the recording",
+          "link": {
+            "url": "https://us06web.zoom.us/rec/share/DJdM1e__p4w90NOQiX7OCu6DH1_WgEr9zoi_CFC5zo4OMGwfGf-V7ztWkwqoLMGR.V0DbRWFFnoH-rX_C?startTime=1796238065000",
+            "aria": "Watch the Guest Loyalty Journey webinar recording (opens in a new tab)"
+          }
+        },
+        {
+          "tag": "Product",
+          "title": "Introducing Playersoft ONE",
+          "body": "Mobile Enrollment, Group, and Event Manager combined into a single app — so your team can enroll, engage, and run events from anywhere on the floor.",
+          "image": {
+            "src": "/assets/img/photo-team-floor.jpg",
+            "alt": "Casino staff using Playersoft ONE on the floor."
+          },
+          "cue": "Explore ONE",
+          "link": {
+            "url": "/solutions/"
+          }
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "skyline": true,
+      "deco": [
+        "c"
+      ],
+      "eyebrow": "Stay in the loop",
+      "heading": "Want to See ONE on Your Floor?",
+      "body": "Book a product demonstration and we'll show you ONE running live.",
+      "button": {
+        "label": "Book a demo",
+        "url": "/contact/",
+        "variant": "primary",
+        "size": "lg"
+      }
+    }
+  ]
+}

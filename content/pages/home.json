@@ -97,6 +97,10 @@
         "url": "https://us06web.zoom.us/rec/share/DJdM1e__p4w90NOQiX7OCu6DH1_WgEr9zoi_CFC5zo4OMGwfGf-V7ztWkwqoLMGR.V0DbRWFFnoH-rX_C?startTime=1796238065000",
         "label": "Watch the recording",
         "aria": "Watch the Guest Loyalty Journey webinar recording (opens in a new tab)"
+      },
+      "more": {
+        "url": "/spotlight/",
+        "label": "See all in Spotlight"
       }
     },
     {

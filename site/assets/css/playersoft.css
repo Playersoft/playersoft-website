@@ -178,6 +178,25 @@ select:focus-visible,textarea:focus-visible {
 .ps-spotlight__frame img { display:block; width:100%; height:auto; }
 .ps-spotlight__cta { font:600 15px/1.4 var(--font-body); color:var(--color-accent); }
 .ps-spotlight__cta:hover { color:var(--color-accent-hover); }
+.ps-spotlight__ctas { display:flex; flex-wrap:wrap; gap:14px 28px; justify-content:center; }
+.ps-spotlight__cta--more { color:var(--text-strong); }
+.ps-spotlight__cta--more:hover { color:var(--color-accent-hover); }
+
+/* Featured grid (Spotlight page) — whole-card links with optional thumbnails.
+   auto-fill keeps cards a comfortable width whether there is one item or many. */
+.ps-featured-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 360px)); gap:28px; justify-content:start; }
+.ps-feature { text-decoration:none; color:inherit; }
+.ps-feature h3 { font-size:20px; transition:color var(--dur-fast) var(--ease-standard); }
+.ps-feature:hover h3 { color:var(--color-accent-hover); }
+.ps-feature:focus-visible { outline:none; box-shadow:var(--shadow-focus); border-radius:8px; }
+.ps-feature .ps-body { flex:1; }
+.ps-feature__media { margin:-28px -28px 4px; aspect-ratio:16 / 9; overflow:hidden; background:var(--surface-sunken); }
+.ps-feature__media img { width:100%; height:100%; object-fit:cover; display:block; }
+.ps-feature__meta { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.ps-feature__date { font:400 13px/1.4 var(--font-body); color:var(--text-muted); }
+.ps-feature__cue { margin-top:2px; font:600 14px/1.4 var(--font-body); color:var(--color-accent); }
+.ps-feature:hover .ps-feature__cue { color:var(--color-accent-hover); }
+@media (max-width:640px) { .ps-featured-grid { grid-template-columns:1fr; } }
 
 .ps-rule { height:5px; background:var(--gradient-aqua); }
 .ps-rule--thin { height:3px; }

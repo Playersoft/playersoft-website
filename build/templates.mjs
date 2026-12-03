@@ -286,9 +286,13 @@ function sSpotlight(s) {
     ? `<a class="ps-spotlight__frame" href="${esc(bp(link.url))}"${attrs} aria-label="${esc(link.aria || link.label || im.alt)}">${img}</a>`
     : `<div class="ps-spotlight__frame">${img}</div>`;
 
-  const cta = (link.url && link.label)
-    ? `<div><a class="ps-spotlight__cta" href="${esc(bp(link.url))}"${attrs}>${text(link.label)}<span aria-hidden="true"> &rarr;</span></a></div>`
+  const primaryCta = (link.url && link.label)
+    ? `<a class="ps-spotlight__cta" href="${esc(bp(link.url))}"${attrs}>${text(link.label)}<span aria-hidden="true"> &rarr;</span></a>`
     : '';
+  const moreCta = (s.more && s.more.url)
+    ? `<a class="ps-spotlight__cta ps-spotlight__cta--more" href="${esc(bp(s.more.url))}">${text(s.more.label || 'See all')}<span aria-hidden="true"> &rarr;</span></a>`
+    : '';
+  const cta = (primaryCta || moreCta) ? `<div class="ps-spotlight__ctas">${primaryCta}${moreCta}</div>` : '';
 
   const head = (s.eyebrow || s.heading) ? `<div class="ps-stack ps-spotlight__head">
       ${eyebrow(s.eyebrow)}
@@ -306,6 +310,60 @@ function sSpotlight(s) {
       ${frame}
     </div>
     ${cta}
+  </div>
+</section>`;
+}
+
+/* One featured card for the Spotlight page: an optional thumbnail, a tag +
+   date, title, blurb, and a cue. The whole card is the link (external http
+   links open in a new tab); a card with no link renders as a plain panel. */
+function featureCard(it) {
+  const url = it.link && it.link.url;
+  const external = typeof url === 'string' && /^https?:/i.test(url);
+  const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : '';
+  const media = it.image
+    ? `<div class="ps-feature__media"><img src="${esc(bp(it.image.src))}" alt="${esc(it.image.alt)}" loading="lazy"></div>`
+    : '';
+  const meta = (it.tag || it.date)
+    ? `<div class="ps-feature__meta">${it.tag ? `<span class="ps-eyebrow">${text(it.tag)}</span>` : ''}${it.date ? `<span class="ps-feature__date">${text(it.date)}</span>` : ''}</div>`
+    : '';
+  const cue = url
+    ? `<span class="ps-feature__cue">${text(it.cue || (external ? 'Visit' : 'Learn more'))}<span aria-hidden="true"> &rarr;</span></span>`
+    : '';
+  const inner = `${media}
+      ${meta}
+      <h3>${text(it.title)}</h3>
+      ${it.body ? `<p class="ps-body">${text(it.body)}</p>` : ''}
+      ${cue}`;
+  const aria = esc((it.link && it.link.aria) || it.title);
+
+  return url
+    ? `    <a class="ps-card ps-feature" href="${esc(bp(url))}"${attrs} data-reveal data-lift aria-label="${aria}">
+      ${inner}
+    </a>`
+    : `    <div class="ps-card ps-feature" data-reveal>
+      ${inner}
+    </div>`;
+}
+
+/* A responsive grid of featured cards — webinars, news, press, partner
+   highlights. Sizes cards to a comfortable width so one item or many both
+   read as intentional. */
+function sFeaturedGrid(s) {
+  const head = (s.eyebrow || s.heading) ? `<div class="ps-stack">
+      ${eyebrow(s.eyebrow)}
+      ${s.heading ? `<h2>${text(s.heading)}</h2>` : ''}
+      ${s.lede ? `<p class="ps-lede" style="max-width:720px">${text(s.lede)}</p>` : ''}
+    </div>` : '';
+
+  const cards = (s.items || []).map(featureCard).join('\n');
+
+  return `<section class="ps-section${s.sunken ? ' ps-section--sunken' : ''}">
+  <div class="ps-container ps-stack ps-stack--lg">
+    ${head}
+    <div class="ps-featured-grid">
+${cards}
+    </div>
   </div>
 </section>`;
 }
@@ -536,6 +594,7 @@ const RENDERERS = {
   cardGrid: sCardGrid,
   splitMedia: sSplitMedia,
   spotlight: sSpotlight,
+  featuredGrid: sFeaturedGrid,
   moduleBlocks: sModuleBlocks,
   statStrip: sStatStrip,
   featureList: sFeatureList,

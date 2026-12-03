@@ -39,6 +39,7 @@ const PAGE_FILES = [
   'one-mobile-app.json',
   'one-messaging-loyalty.json',
   'host-player-management.json',
+  'spotlight.json',
   'contact.json',
   'contact-thank-you.json'
 ];

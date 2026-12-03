@@ -40,6 +40,11 @@
       "key": "solutions"
     },
     {
+      "label": "Spotlight",
+      "url": "/spotlight/",
+      "key": "spotlight"
+    },
+    {
       "label": "Contact",
       "url": "/contact/",
       "key": "contact"
