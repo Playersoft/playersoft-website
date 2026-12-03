@@ -272,6 +272,44 @@ function sSplitMedia(s) {
 </section>`;
 }
 
+/* A single featured, clickable banner — e.g. a webinar promo that links out.
+   External (http) links open in a new tab; internal paths behave as normal. */
+function sSpotlight(s) {
+  const im = s.image || {};
+  const dims = `${im.width ? ` width="${esc(im.width)}"` : ''}${im.height ? ` height="${esc(im.height)}"` : ''}`;
+  const img = `<img src="${esc(bp(im.src))}" alt="${esc(im.alt)}" loading="lazy"${dims}>`;
+
+  const link = s.link || {};
+  const external = typeof link.url === 'string' && /^https?:/i.test(link.url);
+  const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : '';
+  const frame = link.url
+    ? `<a class="ps-spotlight__frame" href="${esc(bp(link.url))}"${attrs} aria-label="${esc(link.aria || link.label || im.alt)}">${img}</a>`
+    : `<div class="ps-spotlight__frame">${img}</div>`;
+
+  const cta = (link.url && link.label)
+    ? `<div><a class="ps-spotlight__cta" href="${esc(bp(link.url))}"${attrs}>${text(link.label)}<span aria-hidden="true"> &rarr;</span></a></div>`
+    : '';
+
+  const head = (s.eyebrow || s.heading) ? `<div class="ps-stack ps-spotlight__head">
+      ${eyebrow(s.eyebrow)}
+      ${s.heading ? `<h2>${text(s.heading)}</h2>` : ''}
+    </div>` : '';
+
+  /* Optional full-bleed gradient rule at the top edge, flush to the section
+     above — the same divider motif the hero uses, to break two sections apart. */
+  const rule = s.divider ? '<div class="ps-rule"></div>\n' : '';
+
+  return `${rule}<section class="ps-section${s.sunken ? ' ps-section--sunken' : ''}">
+  <div class="ps-container ps-stack ps-stack--lg ps-spotlight">
+    ${head}
+    <div class="ps-spotlight__media" data-reveal>
+      ${frame}
+    </div>
+    ${cta}
+  </div>
+</section>`;
+}
+
 function sModuleBlocks(s) {
   const blocks = s.blocks.map((b) => {
     const copy = `<div class="ps-stack">
@@ -497,6 +535,7 @@ const RENDERERS = {
   hero: sHero,
   cardGrid: sCardGrid,
   splitMedia: sSplitMedia,
+  spotlight: sSpotlight,
   moduleBlocks: sModuleBlocks,
   statStrip: sStatStrip,
   featureList: sFeatureList,

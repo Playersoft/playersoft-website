@@ -83,6 +83,23 @@
       }
     },
     {
+      "type": "spotlight",
+      "divider": true,
+      "eyebrow": "Spotlight",
+      "heading": "Watch Our Latest Webinar",
+      "image": {
+        "src": "/assets/img/spotlight-loyalty-journey-webinar.jpg",
+        "alt": "Playersoft presents the Guest Loyalty Journey: Frictionless or Frustrating? webinar with Gaye Gullo of Gaye Gullo Consulting and Hunter Hunstock of Playersoft, December 2, 2026.",
+        "width": 1920,
+        "height": 1080
+      },
+      "link": {
+        "url": "https://us06web.zoom.us/rec/share/DJdM1e__p4w90NOQiX7OCu6DH1_WgEr9zoi_CFC5zo4OMGwfGf-V7ztWkwqoLMGR.V0DbRWFFnoH-rX_C?startTime=1796238065000",
+        "label": "Watch the recording",
+        "aria": "Watch the Guest Loyalty Journey webinar recording (opens in a new tab)"
+      }
+    },
+    {
       "type": "splitMedia",
       "sunken": true,
       "eyebrow": "Why Playersoft?",
